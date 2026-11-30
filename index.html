@@ -77,9 +77,10 @@ p { margin: 0; }
 .marquee::before, .marquee::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); }
 .marquee::before { top: 0; } .marquee::after { bottom: 0; }
 .marquee { position: relative; border: 0; overflow: hidden; padding-block: 22px; }
-.track { display: flex; gap: 56px; width: max-content; animation: slide 38s linear infinite; font: italic 300 clamp(28px, 3.4vw, 46px)/1 var(--display); color: var(--mute); }
+.track { display: flex; width: max-content; animation: slide 38s linear infinite; font: italic 300 clamp(28px, 3.4vw, 46px)/1 var(--display); color: var(--mute); }
+.track span { margin-right: 56px; white-space: nowrap; }
 .track span::after { content: "·"; margin-left: 56px; color: var(--gold); font-style: normal; }
-@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes slide { to { transform: translateX(-25%); } }
 
 section { padding-block: clamp(56px, 7vw, 100px); }
 
@@ -393,10 +394,12 @@ footer a:hover { color: var(--gold); }
   <div class="dots" id="dots" role="tablist" aria-label="Photos d’ouverture"></div>
 </div>
 
-<div class="marquee" aria-label="Véhicules photographiés : classiques, sportives, supercars, youngtimers, exotiques">
+<div class="marquee" aria-label="Véhicules photographiés : classiques, sportives, supercars, hypercars, youngtimers, exotiques">
   <div class="mq-shift" id="mq"><div class="track" aria-hidden="true">
-    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Youngtimers</span><span>Exotiques</span>
-    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Youngtimers</span><span>Exotiques</span>
+    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Hypercars</span><span>Youngtimers</span><span>Exotiques</span>
+    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Hypercars</span><span>Youngtimers</span><span>Exotiques</span>
+    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Hypercars</span><span>Youngtimers</span><span>Exotiques</span>
+    <span>Classiques</span><span>Sportives</span><span>Supercars</span><span>Hypercars</span><span>Youngtimers</span><span>Exotiques</span>
   </div></div>
 </div>
 
@@ -850,7 +853,7 @@ footer a:hover { color: var(--gold); }
         heroTxt.style.transform = 'translateY(' + (-hp * 90) + 'px)';
         heroTxt.style.opacity = 1 - hp * 1.4;
       }
-      mq.style.transform = 'translateX(' + (-y * 0.25) + 'px)';
+      var half = mq.firstElementChild.scrollWidth / 4; mq.style.transform = 'translateX(' + (half ? -((y * 0.25) % half) : 0) + 'px)';
       var bi = document.getElementById('band-img'), br = bi.parentNode.getBoundingClientRect();
       if (br.bottom > 0 && br.top < vh) bi.style.setProperty('--by', ((br.top + br.height / 2 - vh / 2) * -0.12) + 'px');
       kinds.forEach(function (k) {
