@@ -200,6 +200,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 textarea { resize: vertical; min-height: 96px; }
 form .btn { justify-self: start; }
 .form-note { font-size: 13px; color: var(--mute); grid-column: 1 / -1; }
+.form-note a { color: var(--gold); }
+.copy-req { background: none; border: 1px solid var(--gold); color: var(--gold); font: inherit; font-size: 12px; padding: 4px 10px; margin-left: 6px; cursor: pointer; }
 
 footer { border-top: 1px solid; border-image: linear-gradient(90deg, transparent, var(--line), transparent) 1; padding-block: 36px; color: var(--mute); font-size: 13px; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
@@ -782,9 +784,14 @@ footer a:hover { color: var(--gold); }
     fetch('https://formsubmit.co/ajax/leovergnon@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'erreur'); }); })
       .then(function () { form.reset(); note.textContent = 'Merci ' + nom + ', votre demande est bien partie. Je reviens vers vous rapidement.'; })
-      .catch(function () {
-        note.textContent = 'L’envoi n’a pas abouti : votre messagerie va s’ouvrir avec la demande déjà rédigée.';
-        window.location.href = 'mailto:leovergnon@gmail.com?subject=' + encodeURIComponent('Demande de devis · ' + nom) + '&body=' + encodeURIComponent(body);
+      .catch(function (err) {
+        if (window.console) console.warn('Formulaire :', err && err.message);
+        var href = 'mailto:leovergnon@gmail.com?subject=' + encodeURIComponent('Demande de devis · ' + nom) + '&body=' + encodeURIComponent(body);
+        note.innerHTML = 'L’envoi n’a pas abouti. Écrivez-moi directement à <a href="' + href + '">leovergnon@gmail.com</a> ou appelez-moi au <a href="tel:+33787248677">07 87 24 86 77</a>. <button type="button" class="copy-req">Copier ma demande</button>';
+        note.querySelector('.copy-req').addEventListener('click', function () {
+          var b = this;
+          (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(function () { b.textContent = 'Demande copiée'; }, function () { b.textContent = 'Copie impossible'; });
+        });
       })
       .then(function () { sendBtn.disabled = false; });
   });
